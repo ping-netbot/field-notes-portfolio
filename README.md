@@ -1,57 +1,21 @@
-# Portfolio Website
+# 15124 | Field Notes portfolio
 
-This is a customizable portfolio website template that you can use to showcase your projects, skills, and achievements.
+Open `index.html` in a browser and use Home, About and Work. The content is fictional and demonstrates how to present engineering projects. This exercise began from [iamspruce/Simple-HTML-CSS-Portfolio](https://github.com/iamspruce/Simple-HTML-CSS-Portfolio), which identifies its license as MIT in its README. The published site source here replaces the original demo copy and imagery.
 
-## Features
+## Git workflow
 
-- Responsive design
-- Easy to customize
-- Clean and modern layout
+- `feature-homepage`: customized copy and responsive styling in two separate commits.
+- `feature-about`: added the About page and independently edited the same homepage title.
+- Local `main`: merged the homepage branch first. Merging `feature-about` then produced an actual `index.html` conflict. The resolution kept the new homepage layout, combined the two title ideas, and kept the About page. `evidence/merge-transcript.txt` records that original merge.
+- `screenshots/merge-conflict-resolution.png` is a real terminal screenshot of a second execution from the same branch tips in a disposable worktree. `evidence/merge-replay.txt` records the replay; the resolved homepage matches local `main` byte for byte.
 
-## Demo
+The archive has a Git bundle to preserve all three branches and the real merge history. To inspect:
 
-You can view the live demo of this portfolio [here](https://pitch-candle-era.glitch.me).
-
-## Getting Started
-
-### Prerequisites
-
-- A basic understanding of HTML, CSS, and JavaScript.
-- A code editor like VSCode.
-
-### Installation
-
-1. Clone this repository to your local machine:
-   ```bash
-   git clone https://github.com/iamspruce/Simple-HTML-CSS-Portfolio.git
-   ```
-2. Open the project in your code editor.
-3. Customize the HTML and CSS files to make it your own.
-
-## Usage
-
-Feel free to edit, enhance, and use this portfolio template for your personal or professional projects.
-
-## License
-
-This project is licensed under the **MIT License**.  
-You are free to:
-
-- Use this portfolio for personal or commercial purposes.
-- Edit and customize it as you like.
-
-## Contributing
-
-Contributions are welcome! Feel free to submit a pull request if you'd like to improve the template.
-
-## Contact
-
-If you have any questions or feedback, please reach out to [spruceemmanuel@gmail.com].
-
----
-
-Happy coding! 🎉
-
+```sh
+git clone portfolio-history.bundle portfolio-history
+cd portfolio-history
+git branch -a
+git log --graph --oneline --all
 ```
 
-```
+The exercise repository is [ping-netbot/field-notes-portfolio](https://github.com/ping-netbot/field-notes-portfolio). The offline bundle preserves the pre-publication history, including the two-parent conflict-resolution merge.

@@ -1,0 +1,2 @@
+390px: home, 3 cards, no horizontal overflow, About and back to Work passed
+1280px: home, 3 cards, no horizontal overflow, About and back to Work passed
