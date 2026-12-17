@@ -1,0 +1,21 @@
+name: Import portfolio exercise history
+on:
+  push:
+    branches: [staging-15124-import]
+    paths: [.github/workflows/publish-15124.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'ping-netbot/field-notes-portfolio' && github.actor == 'ping-netbot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and push only the approved exercise branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '6f03670d234400438f354443fda7d2a6e8e122387e11b8dc56dcb86f391940c4  portfolio-history.bundle' | sha256sum -c -
+          git bundle verify portfolio-history.bundle
+          git fetch ./portfolio-history.bundle main:refs/heads/portfolio-release feature-homepage:refs/heads/feature-homepage feature-about:refs/heads/feature-about
+          git push origin refs/heads/portfolio-release refs/heads/feature-homepage refs/heads/feature-about
