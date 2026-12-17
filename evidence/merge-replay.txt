@@ -1,0 +1,35 @@
+15124 | Real merge replay from the two recorded branch tips.
+
+$ git merge --no-ff feature-about
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status --short
+A  about.html
+UU index.html
+?? evidence/
+
+$ git diff --name-only --diff-filter=U
+index.html
+
+Conflicting titles from the actual index stages:
+$ git show :2:index.html | grep h1
+              <h1 class="h2">Projects, tests, and what I learned</h1>
+$ git show :3:index.html | grep h1
+              <h1 class="h2">Field Notes: An engineering portfolio</h1>
+
+Resolution: keep the homepage layout, combine the two titles, and retain about.html.
+$ git checkout --ours index.html
+Updated 1 path from the index
+$ git add index.html && git diff --cached --check
+$ git commit -m "Merge About and resolve homepage title"
+[detached HEAD 22f4c95] Merge About and resolve homepage title
+$ grep h1 index.html && git status --short
+              <h1 class="h2">Field Notes: Projects and what I learned</h1>
+?? evidence/
+
+$ git log -1 --format=%P  # verifies the two merge parents
+f66cba33683695ded01e8fbdf5f8e62e91c91466 560712a524a32a7421b9c9b532ee1b88bb745036
+
+Done.
