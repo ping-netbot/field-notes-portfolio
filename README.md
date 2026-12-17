@@ -18,4 +18,4 @@ git branch -a
 git log --graph --oneline --all
 ```
 
-The separate public GitHub copy required by the brief has not been published. The local merge and history are real and can be pushed to a new, authorized destination without rewriting them.
+The exercise repository is [ping-netbot/field-notes-portfolio](https://github.com/ping-netbot/field-notes-portfolio). The offline bundle preserves the pre-publication history, including the two-parent conflict-resolution merge.
